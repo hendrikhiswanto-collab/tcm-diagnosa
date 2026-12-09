@@ -1,0 +1,87 @@
+:root{--ink:#1f2a2e;--mut:#5f6b70;--bg:#f6f4ef;--card:#fff;--acc:#a33b2b;--acc2:#2f6f5e;--line:#e3ded3;--warn:#fff4d6;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.topbar{background:#1f2a2e;color:#fff;position:sticky;top:0;z-index:5}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px}
+h1{font-size:18px;margin:0}
+.tag{font-size:12px;font-weight:400;background:var(--acc);padding:2px 8px;border-radius:10px;margin-left:6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:4px 10px;border-radius:12px;background:#33434a;color:#cfd8dc}
+.steps span.on{background:#fff;color:#1f2a2e;font-weight:600}
+.disclaimer{margin:16px 0;padding:10px 14px;background:#eef4f1;border-left:4px solid var(--acc2);border-radius:6px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.hidden{display:none}
+h2{margin:0 0 12px;font-size:20px}h2 small{color:var(--mut);font-weight:400}
+h3{font-size:15px;margin:16px 0 8px;color:var(--acc2)}
+h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--red);font-weight:600}
+label.full{margin-top:12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:#fff}
+.complaints{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.complaint{text-align:left;border:1px solid var(--line);background:#fbfaf7;border-radius:8px;padding:12px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px}
+.complaint:hover{border-color:var(--acc);background:#fff}
+.complaint span{font-size:12px;color:var(--mut)}
+.redflag{background:#fdecea;border:1px solid #f5c2bd;border-radius:8px;padding:10px 14px;font-size:13px}
+.redflag ul{margin:6px 0 0;padding-left:18px}
+.exam{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:720px){.exam{grid-template-columns:1fr}}
+.checks{display:flex;flex-direction:column;gap:2px}
+.checks.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ck{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:14px;padding:5px 6px;border-radius:5px;cursor:pointer}
+.ck:hover{background:#f3f0e8}
+.ck input{margin-top:3px}
+.filter{width:100%;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:9px 14px;border:1px solid var(--line);background:#fff}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost:hover{background:#f3f0e8}
+button.link{border:none;background:none;color:var(--acc);padding:2px 6px;text-decoration:underline}
+.note{font-size:12.5px;color:var(--mut)}
+.warn{background:var(--warn);border:1px solid #f0d58c;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px}
+.ep{display:grid;grid-template-columns:130px 1fr 130px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.ep span:last-child{text-align:right}
+.bar{height:10px;background:#d9e7e2;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.hasil{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.hasil.best{border-color:var(--acc2);box-shadow:0 0 0 2px #2f6f5e22}
+.hhead{display:flex;justify-content:space-between;gap:10px}
+.en{display:block;font-size:12px;color:var(--mut)}
+.chips span{display:inline-block;font-size:11px;background:#eef4f1;color:var(--acc2);padding:1px 8px;border-radius:10px;margin:4px 4px 0 0}
+.pct{font-size:26px;font-weight:700;color:var(--acc2);text-align:right}.pct small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.meter{height:6px;background:#eee;border-radius:3px;margin:8px 0}.meter i{display:block;height:100%;background:var(--acc2);border-radius:3px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+@media(max-width:600px){.why{grid-template-columns:1fr}}
+.why ul{margin:0;padding-left:0;list-style:none}
+.why li{padding:2px 0}.why li em{font-size:11px;color:var(--mut)}
+li.ok::before{content:"✓ ";color:var(--acc2);font-weight:700}
+li.no::before{content:"? ";color:#b7791f;font-weight:700}
+.hasil .primary{margin-top:10px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut)}
+.mini{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mini b{margin-left:auto;margin-right:8px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fbfaf7;border:1px solid var(--line);border-radius:8px;padding:12px}
+.plan .span{grid-column:1/-1}
+.pinfo{margin-bottom:10px}
+.red{color:var(--red)}
+table.pts{width:100%;border-collapse:collapse;font-size:13.5px}
+.pts th,.pts td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.pts th{background:#f3f0e8;font-size:12px}
+.pts td:first-child{white-space:nowrap}
+.m-R{color:var(--acc);font-weight:600}.m-T{color:var(--acc2);font-weight:600}.m-E{color:#6b5b2e;font-weight:600}
+tr.stop{background:#fdecea}tr.stop td:first-child b{text-decoration:line-through}
+.wstop{color:var(--red);font-weight:600;font-size:12px;margin-top:3px}
+.wcare{color:#9a6700;font-size:12px;margin-top:3px}
+.temuan{font-size:12.5px;color:var(--mut);margin-top:10px}
+.print-head{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2a2e;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:9}
+.foot{font-size:12px;color:var(--mut);padding:10px 16px 40px}
+@media print{
+  .topbar,.disclaimer,#s1,#s2,#s3,.actions,.foot,label.full{display:none!important}
+  #s4{display:block!important;border:none;padding:0}
+  .print-head{display:block;font-size:18px;margin-bottom:6px}
+  body{background:#fff;font-size:12px}
+  .print-note::after{content:"Dibuat dengan alat bantu TCM Diagnosa — keputusan klinis tetap pada terapis.";display:block;margin-top:14px;font-size:10px;color:#777}
+}

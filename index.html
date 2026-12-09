@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCM Diagnosa — Alat Bantu Diagnosis & Terapi Akupunktur</title>
+<meta name="description" content="Alat bantu keputusan klinis berbasis aturan untuk terapis: dari pemeriksaan (gejala, lidah, nadi) ke pola Zang-Fu, prinsip terapi, dan resep titik akupunktur.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>TCM Diagnosa <span class="tag">alat bantu terapis</span></h1>
+    <nav class="steps" id="steps">
+      <span data-step="1" class="on">1 Keluhan</span>
+      <span data-step="2">2 Pemeriksaan</span>
+      <span data-step="3">3 Diagnosis</span>
+      <span data-step="4">4 Rencana terapi</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="disclaimer">
+    <strong>Alat bantu, bukan pengganti penilaian klinis.</strong> Hasil adalah usulan berbasis aturan dari literatur TCM (Maciocia, <em>The Practice of Chinese Medicine</em>, ed. 3). Terapis tetap yang memutuskan. Tidak ada data pasien yang dikirim ke server — semua diproses di perangkat Anda.
+  </div>
+
+  <!-- STEP 1 -->
+  <section id="s1" class="card">
+    <h2>1. Data pasien & keluhan utama</h2>
+    <div class="grid2">
+      <label>Nama / kode pasien <input id="pNama" placeholder="mis. Bp. A / P-012"></label>
+      <label>Usia <input id="pUsia" type="number" min="0" max="120" placeholder="tahun"></label>
+      <label>Jenis kelamin
+        <select id="pJK"><option value="">—</option><option>Perempuan</option><option>Laki-laki</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="pHamil"> Sedang hamil / mungkin hamil</label>
+    </div>
+    <h3>Keluhan utama</h3>
+    <div id="complaintList" class="complaints"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="s2" class="card hidden">
+    <h2>2. Pemeriksaan <small id="s2title"></small></h2>
+    <div id="redflagBox" class="redflag"></div>
+    <div id="lokasiBox"></div>
+    <div class="exam">
+      <div>
+        <h3>Tanya (gejala & tanda)</h3>
+        <input id="filterGejala" class="filter" placeholder="Cari gejala…">
+        <div id="gejalaList" class="checks"></div>
+      </div>
+      <div>
+        <h3>Lihat lidah</h3>
+        <div id="lidahList" class="checks"></div>
+        <h3>Raba nadi</h3>
+        <div id="nadiList" class="checks"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="ghost" data-go="1">← Ganti keluhan</button>
+      <button id="btnContoh" class="ghost">Isi kasus contoh</button>
+      <button id="btnDiagnosa" class="primary">Analisis pola →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="s3" class="card hidden">
+    <h2>3. Diagnosis pembeda pola</h2>
+    <div id="epBox"></div>
+    <div id="hasilList"></div>
+    <div class="actions">
+      <button class="ghost" data-go="2">← Ubah pemeriksaan</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="s4" class="card hidden">
+    <h2>4. Rencana terapi</h2>
+    <div id="rencana"></div>
+    <label class="full">Catatan terapis
+      <textarea id="catatan" rows="3" placeholder="Modifikasi titik, respons pasien, rencana sesi berikutnya…"></textarea>
+    </label>
+    <div class="actions">
+      <button class="ghost" data-go="3">← Pilih pola lain</button>
+      <button id="btnCetak" class="primary">Cetak / simpan PDF</button>
+      <button id="btnBaru" class="ghost">Pasien baru</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Rujukan aturan: Maciocia G. <em>The Practice of Chinese Medicine</em>, 3rd ed. (bab 5, 21, 25, 28, 30). Diagnosis 4 pilar mengikuti kerangka Ching & Halpin, <em>The Art and Practice of Diagnosis in Chinese Medicine</em>. Aturan ditulis ulang, bukan kutipan.
+</footer>
+
+<script src="js/points.js"></script>
+<script src="js/features.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
