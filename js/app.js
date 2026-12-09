@@ -11,6 +11,7 @@
     insomnia: ["in_bangun_malam", "in_sulit_mulai", "lima_telapak", "keringat_malam", "tinitus", "pinggang_lemah", "l_merah", "l_tanpaselaput", "n_mengambangkosong", "n_cepat"],
     kecemasan: ["palpitasi", "penakut", "in_bangun_pagi", "lelah", "l_pucat", "n_lemah"],
     ulu_hati: ["ep_menjalar_rusuk", "emosi_terkait", "ep_penuh_kembung", "sendawa", "menghela", "n_senar", "l_normal"],
+    pusing_vertigo: ["pusing", "irritabel", "kronis", "tinitus", "wajah_merah", "sk_samping", "l_sisimerah", "n_senar"],
     punggung_bawah: ["kronis", "pb_istirahat_baik", "pinggang_lemah", "pb_dingin_pinggang", "pb_urin_banyak", "dingin_badan", "l_pucat", "l_basah", "n_dalam", "n_lemah"]
   };
 
@@ -65,6 +66,7 @@
     var c = state.complaint, fs = featuresOf(c);
     $("s2title").textContent = "— " + c.nama;
     $("redflagBox").innerHTML = '<b>⚠ Tanda bahaya — rujuk medis dulu bila ada:</b><ul>' + c.redflags.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+    $("catatanBox").innerHTML = c.catatan ? '<div class="info">' + esc(c.catatan) + '</div>' : "";
     var lp = window.LOCATION_POINTS[c.id];
     $("lokasiBox").innerHTML = lp ? '<h3>Lokasi nyeri</h3>' + (c.catatanBab ? '<p class="note">' + esc(c.catatanBab) + '</p>' : "") +
       '<div class="checks cols">' + lp.map(function (x) {
