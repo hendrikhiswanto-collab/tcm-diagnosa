@@ -1,12 +1,18 @@
-# TCM Diagnosa — alat bantu diagnosis & terapi akupunktur
+# TCM Vertigo — alat bantu diagnosis & terapi akupunktur
 
-Web app statis (HTML + JavaScript, tanpa server, tanpa login) untuk membantu terapis bergerak cepat dari **pemeriksaan → pola Zang-Fu → prinsip terapi → resep titik akupunktur**, dengan metode Traditional Chinese Medicine (TCM).
+Web app statis (HTML + JavaScript, tanpa server, tanpa login) untuk membantu terapis menangani pasien **pusing/vertigo** dengan metode Traditional Chinese Medicine (TCM): **8 pertanyaan pemeriksaan → 1 pola teratas → prinsip terapi → resep titik akupunktur**, lengkap dengan rujukan bab.
 
 **Coba langsung:** https://hendrikhiswanto-collab.github.io/tcm-diagnosa/
 
 > **Alat bantu, bukan pengganti penilaian klinis.** Hasil adalah usulan berbasis aturan dari literatur. Terapis tetap yang memutuskan. Tidak ada data pasien yang dikirim ke mana pun — semua diproses di browser.
 
-## Cakupan versi 1
+## Fokus: pusing / vertigo
+
+Tampilan utama (`index.html`) hanya untuk pusing/vertigo: satu layar, 8 pertanyaan (jenis pusing, waktu & pemicu, kepala-telinga-mata, emosi & tanda panas, pencernaan, kondisi umum, lidah, nadi). Hasilnya 1 pola teratas dari 7 pola Maciocia bab 18, beserta pola pembanding bila skornya berdekatan.
+
+Modul 5 keluhan lain tetap tersimpan di `lengkap.html` (tidak ditautkan dari tampilan utama).
+
+## Basis aturan
 
 | Keluhan | Jumlah pola | Rujukan (Maciocia, *The Practice of Chinese Medicine*, ed. 3) |
 |---|---|---|
@@ -23,28 +29,26 @@ Total 59 pola, ±100 titik dengan lokasi ringkas dan peringatan keamanan.
 
 ```mermaid
 flowchart TD
-    A[1. Data pasien + keluhan utama] --> B{Tanda bahaya?}
+    A[Pasien pusing / vertigo] --> B{Tanda bahaya?}
     B -- Ya --> R[Rujuk ke dokter / layanan medis]
-    B -- Tidak --> C[2. Pemeriksaan 4 pilar:<br/>tanya gejala, lihat lidah, raba nadi<br/>+ lokasi nyeri bila relevan]
+    B -- Tidak --> C[8 pertanyaan pemeriksaan:<br/>jenis pusing, pemicu, gejala penyerta,<br/>lidah, nadi]
     C --> D[Mesin aturan menghitung skor tiap pola<br/>gejala utama ×3, lidah ×2, nadi ×2, penyerta ×1]
-    C --> E[Profil Delapan Prinsip<br/>Eksterior/Interior, Panas/Dingin, Penuh/Kosong]
-    D --> F[3. Tiga pola teratas + % kecocokan<br/>+ temuan cocok / yang perlu dikonfirmasi]
-    E --> F
-    F --> G{Terapis memilih pola}
-    G --> H[4. Rencana terapi:<br/>prinsip terapi, resep titik + teknik<br/>tonifikasi / reduksi / netral, moksa]
+    D --> F[1 pola teratas dari 7 pola bab 18 + %<br/>+ alasan, temuan yang perlu dikonfirmasi,<br/>peringatan bila pola kedua berdekatan]
+    F --> G{Terapis menilai:<br/>setuju dengan pola?}
+    G -- Tidak --> C
+    G -- Ya --> H[Rencana terapi + rujukan bab:<br/>prinsip terapi, resep titik + teknik<br/>tonifikasi / reduksi / netral, moksa]
     H --> S[Cek keamanan otomatis:<br/>kehamilan, titik berisiko]
     S --> P[Cetak / simpan PDF untuk rekam medis]
 ```
 
 ## Cara pakai
 
-1. Buka link app. Isi nama/kode pasien, usia, jenis kelamin. **Centang "hamil" bila relevan** — titik terlarang akan ditandai merah.
-2. Pilih keluhan utama.
-3. Baca kotak **tanda bahaya**. Bila ada, rujuk dulu.
-4. Centang gejala yang ditemukan, lalu kondisi lidah dan nadi. Untuk sakit kepala dan nyeri punggung, centang juga lokasi nyeri. (Tombol *Isi kasus contoh* untuk mencoba.)
-5. Klik **Analisis pola**. Lihat 3 pola teratas, persentase, dan temuan yang *belum ditemukan* — tanyakan/periksa ulang itu untuk memastikan.
-6. Pilih pola → muncul **rencana terapi**: prinsip, titik, teknik, lokasi titik, moksa, titik tambahan.
-7. Tulis catatan, lalu **Cetak / simpan PDF**.
+1. Buka link app di HP/tablet/laptop. Isi kode pasien. **Centang "hamil" bila relevan** — titik terlarang ditandai merah.
+2. Baca kotak **tanda bahaya** (merah). Bila ada, rujuk dulu.
+3. Baca kotak biru: "Hati" dalam TCM bukan organ hati/hepatitis.
+4. Ketuk jawaban yang sesuai di 8 pertanyaan (boleh lebih dari satu per pertanyaan). Tombol *Isi contoh* untuk mencoba.
+5. Ketuk **Lihat hasil**: pola teratas + %, prinsip terapi, resep titik (teknik, lokasi, peringatan), moksa, alasan pemilihan, temuan yang perlu dikonfirmasi, dan rujukan bab.
+6. **Cetak / simpan PDF** untuk catatan.
 
 ## Cara kerja skor
 
@@ -53,14 +57,16 @@ Setiap pola punya daftar temuan berbobot: gejala utama (3), lidah (2), nadi (2),
 ## Struktur kode
 
 ```
-index.html        tampilan 4 langkah
+index.html        tampilan utama: vertigo, 1 layar
+js/vertigo-app.js logika tampilan vertigo (8 pertanyaan → pemetaan temuan)
+lengkap.html      versi 6 keluhan (disembunyikan)
 css/style.css     gaya + tata letak cetak
 js/features.js    kosakata temuan (gejala, lidah, nadi) + tag Delapan Prinsip
 js/rules.js       basis aturan: keluhan → pola → bobot temuan → prinsip → titik
 js/rules-vertigo.js  keluhan ke-6 (pusing/vertigo), contoh modul tambahan
 js/points.js      kamus titik: nama pinyin, lokasi, flag kehamilan/kehati-hatian
 js/engine.js      fungsi skor (bisa diuji di Node)
-js/app.js         alur antarmuka
+js/app.js         alur antarmuka versi lengkap
 ```
 
 Menambah keluhan baru = menambah satu objek di `js/rules.js` (dan temuan baru di `js/features.js`).
